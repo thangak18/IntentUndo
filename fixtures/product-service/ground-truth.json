@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "intents": [
+    { "id": "I-001", "title": "Add Redis caching to ProductService.findById" },
+    { "id": "I-002", "title": "Add cache hit/miss metrics" },
+    { "id": "I-003", "title": "Return ProductResponse DTO" },
+    { "id": "I-004", "title": "Alert if cache hit rate is below 60%" },
+    { "id": "I-005", "title": "Throw ProductNotFoundException" },
+    { "id": "I-006", "title": "Refactor findById naming and logging" }
+  ],
+  "requiredEdges": [
+    { "from": "I-002", "to": "I-001" },
+    { "from": "I-004", "to": "I-002" }
+  ],
+  "independentOfI001": ["I-003", "I-005"],
+  "overlapsI001": ["I-006"]
+}

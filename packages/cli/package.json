@@ -1,0 +1,7 @@
+{
+  "name": "@intentundo/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "intentundo": "dist/index.js" },
+  "dependencies": { "@intentundo/core": "workspace:*" }
+}

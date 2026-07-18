@@ -1,0 +1,38 @@
+{
+  "name": "intentundo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency-aware selective repair for AI-generated code",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "test": "pnpm build && vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --pretty false",
+    "intentundo": "node packages/cli/dist/index.js"
+  },
+  "engines": { "node": ">=22.5" },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "diff": "^8.0.2",
+    "fast-glob": "^3.3.3",
+    "minimatch": "^10.0.3",
+    "picocolors": "^1.1.1",
+    "ts-morph": "^27.0.0",
+    "yaml": "^2.8.0",
+    "zod": "^4.0.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.31.0",
+    "@types/diff": "^7.0.2",
+    "@types/node": "^24.0.13",
+    "eslint": "^9.31.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.38.0",
+    "vitest": "^3.2.4"
+  }
+}

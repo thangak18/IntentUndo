@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.intentundo/
+*.tsbuildinfo
+tmp/
+.DS_Store

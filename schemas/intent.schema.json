@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentundo.dev/schemas/intent/v1",
+  "title": "IntentUndo intent record",
+  "type": "object",
+  "required": ["version", "intentId", "title", "prompt", "agent", "sessionId", "startedAt", "state", "before", "operations", "validationProfile"],
+  "properties": {
+    "version": { "const": 1 },
+    "intentId": { "pattern": "^I-[0-9]{3,}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "prompt": { "type": "string" },
+    "agent": { "type": "string" },
+    "sessionId": { "type": "string" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "endedAt": { "type": "string", "format": "date-time" },
+    "state": { "enum": ["RECORDING", "RECORDED", "ANALYZED", "PLANNED", "APPLIED", "SUPERSEDED", "REMOVED", "CONFLICTED"] },
+    "before": { "$ref": "#/$defs/snapshot" },
+    "after": { "$ref": "#/$defs/snapshot" },
+    "operations": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "path", "unifiedDiff"] } },
+    "validationProfile": { "type": "string" }
+  },
+  "$defs": { "snapshot": { "type": "object", "additionalProperties": { "type": "object", "required": ["hash"], "properties": { "hash": { "pattern": "^[a-f0-9]{64}$" }, "mode": { "type": "integer" } } } } },
+  "additionalProperties": true
+}

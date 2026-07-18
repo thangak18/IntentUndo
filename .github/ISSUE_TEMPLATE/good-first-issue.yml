@@ -1,0 +1,13 @@
+name: Good first issue
+description: A bounded starter contribution to IntentUndo
+title: "[good first issue] "
+labels: ["good first issue"]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem, description: Describe the behavior and evidence. }
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes: { label: Acceptance criteria, description: Include tests and fail-closed behavior where applicable. }
+    validations: { required: true }

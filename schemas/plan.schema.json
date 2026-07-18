@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intentundo.dev/schemas/plan/v1",
+  "title": "IntentUndo repair plan",
+  "type": "object",
+  "required": ["version", "planId", "targetIntent", "strategy", "status", "risk", "workspaceHash", "operations", "unifiedDiff"],
+  "properties": {
+    "version": { "const": 1 }, "planId": { "pattern": "^P-" }, "targetIntent": { "pattern": "^I-" },
+    "strategy": { "enum": ["remove", "repair", "cascade", "migrate"] },
+    "status": { "enum": ["PROPOSED", "VALIDATED", "APPLIED", "VALIDATION_FAILED", "ROLLED_BACK"] },
+    "risk": { "enum": ["LOW", "MEDIUM", "HIGH"] }, "workspaceHash": { "pattern": "^[a-f0-9]{64}$" },
+    "operations": { "type": "array" }, "unifiedDiff": { "type": "string" }
+  },
+  "additionalProperties": true
+}
